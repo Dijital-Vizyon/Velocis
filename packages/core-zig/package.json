@@ -1,0 +1,8 @@
+{
+  "name": "velocis-core-zig",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "build": "zig build-exe src/main.zig -target wasm32-freestanding -fno-entry --export=velocis_sanitize_zig --export=velocis_hash_fnv1a -O ReleaseSmall && mkdir -p pkg && mv main.wasm pkg/velocis_core_zig.wasm"
+  }
+}

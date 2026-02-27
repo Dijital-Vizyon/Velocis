@@ -16,11 +16,42 @@ While traditional frameworks focus on DX (Developer Experience) at the cost of U
 * **Edge-First:** Automatic global distribution; your app lives where your users are.
 
 ---
-
-## 🛠 Features
-
-### 1. Selective Hydration (Islands 2.0)
-
+ 
+ ## 🎖 Pro Features (2026 Edition)
+ 
+ Velocis goes beyond basic rendering by integrating a cross-language edge runtime.
+ 
+ ### 🦀 Wasm-Native Text Processing (Rust)
+ Utilizes the high-performance `pulldown-cmark` crate compiled to WebAssembly for instant, secure markdown parsing and Base64 utilities at sub-millisecond latency.
+ 
+ ### ⚡ Edge-Speed Hashing (Zig)
+ Engineered in Zig for zero-overhead string hashing. The `velocis_hash_fnv1a` function provides the basis for ultra-fast edge cache-key derivation.
+ 
+ ### 📡 Secure Server Actions
+ First-class support for `useServerAction`. Every action is architected to be cryptographically signed and executed within Trusted Execution Enclaves (TEE) on the Velocis global edge network.
+ 
+ ### 🔐 V-Auth Biometrics
+ Forget forms. Velocis treats WebAuthn and Passkeys as the first-class authentication mechanism, providing a developer-friendly `useAuth` hook out of the box.
+ 
+ ---
+ 
+-## 🛠 Features
++## 🏗 Quantum-Native Toolchain
++
++Velocis is architected for the 2026 multi-runtime environment.
++
++| Layer | Technology | Primary Role |
++| --- | --- | --- |
++| **Core Runtime** | Rust (Wasm) | Orchestration, Hydration, Markdown Parsing |
++| **Compute Engine** | Zig (Wasm) | Ultra-fast Hashing, Sanitization, Buffer Ops |
++| **Developer API** | TypeScript (React) | Isomorphic Hooks, State, Component Lifecycle |
++| **Edge Network** | TEE (Enclaves) | Secure execution of Server Actions |
++
++---
++
++## 🛠 Features
+ 
+ ### 1. Selective Hydration (Islands 2.0)
 Only hydrate the components that need interactivity. Static content remains static, reducing the TTI (Time to Interactive) by up to **85%** compared to Next.js.
 
 ### 2. Velocis-Stream (Real-Time)

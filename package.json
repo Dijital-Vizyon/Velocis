@@ -1,0 +1,15 @@
+{
+  "name": "velocis-monorepo",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "build": "pnpm -r build",
+    "dev": "pnpm --filter demo-app run dev",
+    "test": "pnpm --filter velocis test"
+  },
+  "devDependencies": {
+    "typescript": "^5.3.3",
+    "tsup": "^8.0.2",
+    "vitest": "^1.3.1"
+  }
+}

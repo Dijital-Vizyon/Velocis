@@ -1,0 +1,20 @@
+{
+  "name": "velocis",
+  "version": "0.1.0",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./realtime": "./src/realtime.ts"
+  },
+  "scripts": {
+    "build": "tsup src/index.tsx --format esm,cjs --clean"
+  },
+  "dependencies": {
+    "velocis-core-wasm": "file:../core-wasm/pkg",
+    "react": "^18.2.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.3.3",
+    "tsup": "^8.0.2"
+  }
+}
