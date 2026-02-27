@@ -42,7 +42,12 @@ export function createEdgeRoute<TInput, TOutput>(
       const output = await handler(body, req);
       return Response.json({ success: true, data: output });
     } catch (err: any) {
-      return Response.json({ success: false, error: err.message }, { status: 400 });
+      console.error("[Velocis Edge Error]:", err);
+      // Masking the error for security, while keeping generic info
+      const publicMsg = err instanceof Error && err.name === "ValidationError" 
+        ? err.message 
+        : "An internal error occurred on the Velocis Edge node.";
+      return Response.json({ success: false, error: publicMsg }, { status: 400 });
     }
   };
 }

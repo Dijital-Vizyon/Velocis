@@ -26,7 +26,13 @@ program
 program
   .command('create <project-name>')
   .description('Create a new Velocis project')
-  .action(async (projectName: string) => {
+  .action(async (projectNameInput: string) => {
+    // Sanitize project name to prevent path traversal
+    const projectName = path.basename(projectNameInput);
+    if (projectName !== projectNameInput) {
+      console.error('❌ Project name contains invalid characters or paths. Using sanitized name:', projectName);
+    }
+
     console.log(`🚀 Creating new Velocis project: ${projectName}...`);
     
     const projectPath = path.resolve(process.cwd(), projectName);

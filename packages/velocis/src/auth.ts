@@ -12,9 +12,11 @@ export async function authenticateWithPasskey() {
   // In a real framework, this would call the Velocis Edge Auth API
   console.log("🚀 Starting V-Auth WebAuthn flow...");
   
-  // Mocking the creation of a passkey
+  // Use a cryptographically secure ID generation
+  const id = "user_" + crypto.randomUUID().split("-")[0];
+
   return {
-    id: "user_" + Math.random().toString(36).substr(2, 9),
+    id,
     status: "authenticated",
     method: "passkey",
     timestamp: Date.now()

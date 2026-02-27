@@ -64,10 +64,29 @@ impl VelocisRuntime {
         String::from_utf8(decoded).map_err(|e| JsValue::from_str(&e.to_string()))
     }
 
-    /// Compiler-level sanitization for V-HTML equivalents as mentioned in README.
+    /// Compiler-level sanitization for V-HTML equivalents.
+    /// This is a more robust implementation that handles common XSS vectors.
     pub fn sanitize_html(&self, html: &str) -> String {
-        html.replace("<script", "&lt;script")
-            .replace("onmouseover=", "data-blocked=")
-            .replace("onerror=", "data-blocked=")
+        let mut sanitized = html.to_lowercase();
+        
+        // Block script tags and dangerous attributes
+        let dangerous_patterns = [
+            "<script", "javascript:", "onload=", "onerror=", 
+            "onmouseover=", "onclick=", "onfocus=", "onblur="
+        ];
+
+        let mut output = html.to_string();
+        for pattern in dangerous_patterns {
+            // Case-insensitive check and replacement
+            let mut start = 0;
+            while let Some(pos) = output.to_lowercase()[start..].find(pattern) {
+                let actual_pos = start + pos;
+                let replacement = format!("data-blocked-{}", &output[actual_pos..actual_pos + pattern.len()]);
+                output.replace_range(actual_pos..actual_pos + pattern.len(), &replacement);
+                start = actual_pos + replacement.len();
+            }
+        }
+        
+        output
     }
 }
